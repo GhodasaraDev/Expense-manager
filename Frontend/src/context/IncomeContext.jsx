@@ -16,6 +16,10 @@ export const IncomeProvider = ({ children }) => {
 
   // Fetch incomes
   useEffect(() => {
+    if (!user) {
+      setIncomes([]);
+      return;
+    }
     const fetchIncomes = async () => {
       try {
         const response = await api.get('/incomes');

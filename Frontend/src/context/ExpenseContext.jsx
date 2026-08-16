@@ -10,6 +10,10 @@ export const ExpenseProvider = ({ children }) => {
 
   // Fetch expenses
   useEffect(() => {
+    if (!user) {
+      setExpenses([]);
+      return;
+    }
     const fetchExpenses = async () => {
       try {
         const response = await api.get('/expenses');

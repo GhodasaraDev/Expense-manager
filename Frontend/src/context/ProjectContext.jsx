@@ -26,6 +26,10 @@ export const ProjectProvider = ({ children }) => {
 
   // Fetch projects on load
   useEffect(() => {
+    if (!user) {
+      setProjects([]);
+      return;
+    }
     const fetchProjects = async () => {
       try {
         const response = await api.get('/projects');

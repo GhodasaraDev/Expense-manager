@@ -23,125 +23,121 @@ import { ProjectProvider } from "./context/ProjectContext";
 
 function App() {
   return (
-    <AuthProvider>
-      <SettingsProvider>
-        <ProjectProvider>
-          <ExpenseProvider>
-            <IncomeProvider>
-              <BrowserRouter>
-            <Routes>
-              {/* Public Routes */}
-              <Route path="/login" element={<Login />} />
-              <Route path="/signup" element={<Signup />} />
+    <BrowserRouter>
+      <AuthProvider>
+        <SettingsProvider>
+          <ProjectProvider>
+            <ExpenseProvider>
+              <IncomeProvider>
+                <Routes>
+                  {/* Public Routes */}
+                  <Route path="/login" element={<Login />} />
+                  <Route path="/signup" element={<Signup />} />
 
-              {/* Protected Routes */}
-              <Route
-                path="/"
-                element={
-                  <ProtectedRoute>
-                    <Layout>
-                      <Dashboard />
-                    </Layout>
-                  </ProtectedRoute>
-                }
-              />
-              
-              {/* Income Routes */}
-              <Route
-                path="/income"
-                element={
-                  <ProtectedRoute>
-                    <Layout>
-                      <IncomeList />
-                    </Layout>
-                  </ProtectedRoute>
-                }
-              />
-              <Route
-                path="/income/add"
-                element={
-                  <ProtectedRoute>
-                    <Layout>
-                      <AddIncome />
-                    </Layout>
-                  </ProtectedRoute>
-                }
-              />
-              <Route
-                path="/income/edit/:id"
-                element={
-                  <ProtectedRoute>
-                    <Layout>
-                      <EditIncome />
-                    </Layout>
-                  </ProtectedRoute>
-                }
-              />
+                  {/* Protected Routes */}
+                  <Route
+                    path="/"
+                    element={
+                      <ProtectedRoute>
+                        <Layout>
+                          <Dashboard />
+                        </Layout>
+                      </ProtectedRoute>
+                    }
+                  />
+                  
+                  {/* Income Routes */}
+                  <Route
+                    path="/income"
+                    element={
+                      <ProtectedRoute>
+                        <Layout>
+                          <IncomeList />
+                        </Layout>
+                      </ProtectedRoute>
+                    }
+                  />
+                  <Route
+                    path="/income/add"
+                    element={
+                      <ProtectedRoute>
+                        <Layout>
+                          <AddIncome />
+                        </Layout>
+                      </ProtectedRoute>
+                    }
+                  />
+                  <Route
+                    path="/income/edit/:id"
+                    element={
+                      <ProtectedRoute>
+                        <Layout>
+                          <EditIncome />
+                        </Layout>
+                      </ProtectedRoute>
+                    }
+                  />
 
-              {/* Expense Routes */}
-              <Route
-                path="/expenses"
-                element={
-                  <ProtectedRoute>
-                    <Layout>
-                      <ExpenseList />
-                    </Layout>
-                  </ProtectedRoute>
-                }
-              />
-              <Route
-                path="/expenses/add"
-                element={
-                  <ProtectedRoute>
-                    <Layout>
-                      <AddExpense />
-                    </Layout>
-                  </ProtectedRoute>
-                }
-              />
-              <Route
-                path="/expenses/edit/:id"
-                element={
-                  <ProtectedRoute>
-                    <Layout>
-                      <EditExpense />
-                    </Layout>
-                  </ProtectedRoute>
-                }
-              />
-              
-              {/* Legacy routes redirect - Removed as we updated the links */}
-              {/* <Route path="/add" element={<Navigate to="/expenses/add" replace />} /> */}
-              {/* <Route path="/edit/:id" element={<Navigate to="/expenses/edit/:id" replace />} /> */}
+                  {/* Expense Routes */}
+                  <Route
+                    path="/expenses"
+                    element={
+                      <ProtectedRoute>
+                        <Layout>
+                          <ExpenseList />
+                        </Layout>
+                      </ProtectedRoute>
+                    }
+                  />
+                  <Route
+                    path="/expenses/add"
+                    element={
+                      <ProtectedRoute>
+                        <Layout>
+                          <AddExpense />
+                        </Layout>
+                      </ProtectedRoute>
+                    }
+                  />
+                  <Route
+                    path="/expenses/edit/:id"
+                    element={
+                      <ProtectedRoute>
+                        <Layout>
+                          <EditExpense />
+                        </Layout>
+                      </ProtectedRoute>
+                    }
+                  />
 
-              {/* Reports & Settings */}
-              <Route
-                path="/reports"
-                element={
-                  <ProtectedRoute>
-                    <Layout>
-                      <Reports />
-                    </Layout>
-                  </ProtectedRoute>
-                }
-              />
-              <Route
-                path="/settings"
-                element={
-                  <ProtectedRoute>
-                    <Layout>
-                      <Settings />
-                    </Layout>
-                  </ProtectedRoute>
-                }
-              />
-            </Routes>
-          </BrowserRouter>
-            </IncomeProvider>
-          </ExpenseProvider>
-        </ProjectProvider>
-      </SettingsProvider>
-    </AuthProvider>
+                  {/* Reports & Settings */}
+                  <Route
+                    path="/reports"
+                    element={
+                      <ProtectedRoute>
+                        <Layout>
+                          <Reports />
+                        </Layout>
+                      </ProtectedRoute>
+                    }
+                  />
+                  <Route
+                    path="/settings"
+                    element={
+                      <ProtectedRoute>
+                        <Layout>
+                          <Settings />
+                        </Layout>
+                      </ProtectedRoute>
+                    }
+                  />
+                </Routes>
+              </IncomeProvider>
+            </ExpenseProvider>
+          </ProjectProvider>
+        </SettingsProvider>
+      </AuthProvider>
+    </BrowserRouter>
   );
 }
 
